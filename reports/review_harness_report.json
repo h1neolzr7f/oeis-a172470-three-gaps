@@ -1,0 +1,130 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (cbf887dab8e21c5c226ef3a2cb13d11c87b4b932fe1c0da90b8a6b6aa9a5bed4)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (177c4e82a8126282b2c21af97c1de3f2c74d14f55993d325fa58ac68e0db78fc)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (833)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (39{,}906)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (27)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (3)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Small-index check count (49)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Step exclusion check count (58)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: A172468 count up to 100,000 (2{,}472)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: A172470 gap count up to 100,000 (2{,}471)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Gap 9 count (898)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Gap 52 count (458)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Gap 61 count (1{,}115)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (30 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Stephen Crowley, @hulkholden, OEIS A172468/A172470, and distinguishes ergodic remark from Lean scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5410018
+      }
+    }
+  }
+}

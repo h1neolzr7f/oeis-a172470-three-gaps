@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-03T07:01:07Z",
+  "problem_id": "oeis-a172470",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [],
+  "arxiv_preprints": [],
+  "openalex_works": []
+}
