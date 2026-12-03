@@ -1,14 +1,26 @@
 # A Formally Verified Proof of Stephen Crowley's Three-Gap Conjecture for OEIS A172468 and A172470
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/oeis-a172470-three-gaps/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/oeis-a172470-three-gaps/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772525.svg)](https://doi.org/10.5281/zenodo.24772525)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard%20Only-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972)), `zorda` ([ORCID 0009-0003-7762-847X](https://orcid.org/0009-0003-7762-847X))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [OEIS A172470](https://oeis.org/A172470) / [OEIS A172468](https://oeis.org/A172468) (Stephen Crowley's three-gap conjecture, `viXra:1203.0004`; formalized in Lean 4 by `@hulkholden` as `OMA.S_oeis_a172470.main` in `lefttosolve2/open-math-agents`)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_oeis_a172470.lean`](lean/OMAStatements/S_oeis_a172470.lean) (third-party frozen statement by `@hulkholden`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main : ∀ n : ℕ, 1 ≤ n →
+    a172468 (n + 1) - a172468 n = 9 ∨
+    a172468 (n + 1) - a172468 n = 52 ∨
+    a172468 (n + 1) - a172468 n = 61 := by
+  sorry
+```
 
 ## Main Result
 
@@ -30,8 +42,6 @@ $$\forall n \ge 1, \qquad a_{172468}(n+1) - a_{172468}(n) \in \{9, 52, 61\}.$$
 #    and certified enumeration of 2,472 terms of A172468 & 2,471 gaps up to n=100,000 (~1.75s)
 python3 scripts/01_verify_artifact.py lean/oeis-a172470.lean lean/OMAStatements/S_oeis_a172470.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -46,6 +56,11 @@ lake build OMAStatements.S_oeis_a172470
 lake env lean oeis-a172470.lean
 ```
 
+## Scope & Methodology Disclosure
+
+- **Statement Fidelity**: Exact match to Crowley's three-gap conjecture for A172468/A172470 using the OEIS floor and half-integer rounding conventions.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_oeis_a172470.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
+
 ## Repository Layout
 
 | Path | Description |
@@ -58,3 +73,5 @@ lake env lean oeis-a172470.lean
 | `scripts/04_build_paper.py` | Tectonic LaTeX build + log QA + PNG previews |
 | `scripts/05_publish_zenodo.py` | Zenodo REST API deposition & DOI publisher |
 | `reports/` | Independent verification, prior-art, & review harness JSON reports |
+| `DEVIATIONS.md` | Statement fidelity, scope, and methodology audit |
+| `.github/workflows/lean-verify.yml` | Public GitHub Actions Lean 4.33.1 kernel + Python CI |
