@@ -43,7 +43,7 @@ $$\forall n \ge 1, \qquad a_{172468}(n+1) - a_{172468}(n) \in \{9, 52, 61\}.$$
 python3 scripts/01_verify_artifact.py lean/oeis-a172470.lean lean/OMAStatements/S_oeis_a172470.lean reports/verification_report.json
 
 
-# 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
+# 2. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
 ```
 
